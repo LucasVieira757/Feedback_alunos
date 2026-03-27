@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatos e Percepções dos Alunos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SENAC • Monitoramento Qualitativo</p>
+        <h1>Relatos e Percepções dos Alunos</h1>
+        <p class="subtitle">Template estático para GitHub Pages com foco em imagens e análise visual.</p>
+      </div>
+
+      <div class="filters">
+        <div class="filter-card">
+          <span class="filter-label">Período</span>
+          <span class="filter-value">Últimos 30 dias</span>
+        </div>
+        <div class="filter-card">
+          <span class="filter-label">Tipo</span>
+          <span class="filter-value">Todos</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <article class="kpi-card">
+        <span class="kpi-label">Total de Relatos</span>
+        <strong class="kpi-value">12</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Relatos Positivos</span>
+        <strong class="kpi-value positive">4</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Relatos Negativos</span>
+        <strong class="kpi-value negative">8</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Última Atualização</span>
+        <strong class="kpi-value">Hoje</strong>
+      </article>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="gallery-panel">
+        <div class="panel-header">
+          <h2>Galeria de Relatos</h2>
+          <span class="panel-caption">Clique em uma miniatura para ver o detalhe</span>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <aside class="detail-panel">
+        <div class="panel-header">
+          <h2>Detalhe do Relato</h2>
+          <span class="panel-caption">Área principal para análise</span>
+        </div>
+
+        <div class="detail-image-wrap">
+          <img id="detailImage" src="https://placehold.co/800x520/1f2937/e5e7eb?text=Selecione+uma+imagem" alt="Detalhe do relato" />
+        </div>
+
+        <div class="detail-meta">
+          <div class="meta-row">
+            <span class="meta-label">Data</span>
+            <span class="meta-value" id="detailDate">--/--/----</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Tipo</span>
+            <span class="badge neutral" id="detailType">Não selecionado</span>
+          </div>
+        </div>
+
+        <div class="detail-text">
+          <h3>Descrição</h3>
+          <p id="detailDescription">
+            Selecione um card para exibir a imagem, o tipo do relato e a descrição resumida.
+          </p>
+        </div>
+
+        <div class="insight-card">
+          <span class="insight-title">Insight Principal</span>
+          <p>Use este espaço para destacar um padrão importante encontrado nos relatos.</p>
+        </div>
+      </aside>
+    </main>
+
+    <section class="bottom-section">
+      <div class="panel-header">
+        <h2>Resumo</h2>
+        <span class="panel-caption">Área opcional para observações ou lista complementar</span>
+      </div>
+
+      <div class="summary-table">
+        <div class="summary-head">
+          <span>Data</span>
+          <span>Tipo</span>
+          <span>Descrição</span>
+        </div>
+
+        <div class="summary-row">
+          <span>18/03/2026</span>
+          <span class="badge negative">Negativo</span>
+          <span>Dificuldade de acesso à plataforma no início do período.</span>
+        </div>
+        <div class="summary-row">
+          <span>12/03/2026</span>
+          <span class="badge positive">Positivo</span>
+          <span>Elogio ao suporte e acompanhamento do tutor.</span>
+        </div>
+        <div class="summary-row">
+          <span>09/03/2026</span>
+          <span class="badge negative">Negativo</span>
+          <span>Relato sobre lentidão e navegação confusa.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
