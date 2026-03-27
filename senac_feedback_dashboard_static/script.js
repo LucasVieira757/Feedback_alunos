@@ -4,7 +4,7 @@ const feedbackItems = [
     date: '18/03/2026',
     type: 'Negativo',
     description: 'Dificuldade de acesso à plataforma no início do período.',
-    image: 'https://placehold.co/700x420/1f2937/ffffff?text=Relato+1'
+    image: ''
   },
   {
     id: 2,
@@ -55,12 +55,17 @@ function getBadgeClass(type) {
 
 function renderGallery() {
   galleryGrid.innerHTML = '';
-  feedbackItems.forEach((item, index) => {
+
+  feedbackItems.forEach((item) => {
     const card = document.createElement('article');
     card.className = 'gallery-item';
-    if (index === 0) card.classList.add('active');
+
+    const imageHtml = item.image
+      ? `<img class="gallery-thumb" src="${item.image}" alt="Imagem do relato ${item.id}">`
+      : `<div class="gallery-thumb empty-thumb"></div>`;
+
     card.innerHTML = `
-      <img class="gallery-thumb" src="${item.image}" alt="Imagem do relato ${item.id}">
+      ${imageHtml}
       <div class="gallery-content">
         <div class="gallery-meta">
           <span class="gallery-date">${item.date}</span>
@@ -69,22 +74,38 @@ function renderGallery() {
         <p class="gallery-description">${item.description}</p>
       </div>
     `;
+
     card.addEventListener('click', () => {
       document.querySelectorAll('.gallery-item').forEach(el => el.classList.remove('active'));
       card.classList.add('active');
       updateDetail(item);
     });
+
     galleryGrid.appendChild(card);
   });
 }
 
 function updateDetail(item) {
-  detailImage.src = item.image;
-  detailDate.textContent = item.date;
-  detailType.textContent = item.type;
+  if (item.image) {
+    detailImage.src = item.image;
+    detailImage.style.display = 'block';
+  } else {
+    detailImage.removeAttribute('src');
+    detailImage.style.display = 'none';
+  }
+
+  detailDate.textContent = item.date || '';
+  detailType.textContent = item.type || '';
   detailType.className = `badge ${getBadgeClass(item.type)}`;
-  detailDescription.textContent = item.description;
+  detailDescription.textContent = item.description || '';
 }
 
 renderGallery();
-updateDetail(feedbackItems[0]);
+
+// deixa o painel inicial em branco
+detailImage.removeAttribute('src');
+detailImage.style.display = 'none';
+detailDate.textContent = '';
+detailType.textContent = '';
+detailType.className = 'badge neutral';
+detailDescription.textContent = '';
